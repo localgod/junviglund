@@ -35,7 +35,7 @@
     "@portabletext/vue": "^2.0.0",
     "@sanity/client": "^8.17.0",
     "@types/geojson": "^7946.0.16",
-    "nuxt": "^4.6.4"
+    "nuxt": "^4.7.0"
   },
   "overrides": {
     "@parcel/watcher": "2.6.0"
