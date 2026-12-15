@@ -2,6 +2,8 @@
 
 This document provides context and instructions for AI agents working on the Junviglund project.
 
+This file is the single source of truth for all coding agents (Claude Code, Mistral Vibe, and others). `CLAUDE.md` only imports it (`@AGENTS.md`), so edit instructions here, not there. Keep agent-specific tool config out of this file.
+
 ## Project Overview
 
 This is a **Nuxt 4** personal webpage project that combines:
@@ -42,47 +44,13 @@ The project includes a dev container configuration (`.devcontainer/`) with:
 - **GitHub CLI:** Pre-installed for PR creation and GitHub operations
 - **VS Code Extensions:** Markdown linting, error lens
 
-### Development Server in Gitpod
-
-The Nuxt dev server is configured to work in Gitpod environments.
-
-**Configuration in `nuxt.config.ts`:**
-
-```typescript
-vite: {
-  server: {
-    hmr: {
-      clientPort: 443,
-      protocol: 'wss'
-    },
-    allowedHosts: [
-      '.gitpod.dev',
-      '.gitpod.io'
-    ]
-  }
-},
-devServer: {
-  host: '0.0.0.0',
-  port: 3000
-}
-```
-
-**Start the dev server:**
+### Development Server
 
 ```bash
 npm run dev
 ```
 
-The server will be available at the Gitpod preview URL (port 3000).
-
-**Note:** The configuration ensures:
-
-- Server binds to `0.0.0.0` (accessible externally)
-- HMR (Hot Module Replacement) works over WebSocket Secure (wss)
-- Gitpod domains (`.gitpod.dev` and `.gitpod.io`) are in the allowed hosts list
-- Gitpod's proxy handles the connection properly
-
-**Important:** After changing `nuxt.config.ts`, you must restart the dev server for changes to take effect.
+The dev server runs on port 3000 and binds to `0.0.0.0` (`devServer` in `nuxt.config.ts`) so the dev container can forward it. After changing `nuxt.config.ts`, restart the dev server.
 
 ## Branch Protection and Pull Request Workflow
 
@@ -302,19 +270,6 @@ All GeoJSON files follow this pattern:
 6. **Environment Variables:** Never hardcode sensitive data. Use `runtimeConfig` for configuration.
 
 ## Common Issues and Solutions
-
-### Issue: "Blocked request" error in Gitpod
-
-**Symptom:** Browser shows "This host is not allowed" when accessing Gitpod preview URL.
-
-**Cause:** Vite's host checking blocks the Gitpod domain by default.
-
-**Solution:** The `nuxt.config.ts` includes proper Gitpod configuration:
-
-- `devServer.host: '0.0.0.0'` - Binds to all interfaces
-- `vite.server.hmr` - Configures WebSocket for HMR
-
-If you still see this error, restart the dev server.
 
 ### Issue: "queryContent is not defined" error (RESOLVED)
 
