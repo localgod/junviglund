@@ -329,8 +329,10 @@ This is simpler and more reliable for static JSON files.
 
 - **Production:** Automatic deployment on merge to `main` branch
 - **Preview:** Automatic deployment on pull requests
-- **Build Command:** `npm run generate`
-- **Output Directory:** `.output/public`
+- **Build Command:** `npm run build` (server-rendered, deployed as a Pages Function via the `cloudflare_pages` Nitro preset)
+- **Output Directory:** `dist`
+- **Required Pages settings (dashboard):** the `nodejs_compat` compatibility flag must be enabled for both Production and Preview, because Nitro emits native `node:*` imports (`node:buffer`, `node:process`, …). Without it the deploy fails with `No such module "node:buffer"`.
+- **Build Node version:** must match Nuxt's supported range (`^22.22.3 || ^24.15.0 || >=26`). A `NODE_VERSION` variable in the dashboard overrides `.nvmrc`.
 
 ### CI/CD Pipeline
 
