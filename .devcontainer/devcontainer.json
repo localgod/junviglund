@@ -1,27 +1,53 @@
 {
-	"name": "Ona",
-	"build": {
-        "context": ".",
-        "dockerfile": "Dockerfile"
+  "name": "Junviglund",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:1": {
+      "moby": false
     },
-	"features": {
-		"ghcr.io/devcontainers/features/docker-in-docker": {
-			"moby": false
-		},
-		"ghcr.io/devcontainers/features/node": {
-			"nodeGypDependencies": true,
-			"version": "lts",
-			"nvmVersion": "latest"
-		}
-	},
-	"customizations": {
-		"vscode": {
-			"extensions": [
-				"DavidAnson.vscode-markdownlint",
-				"usernamehw.errorlens",
-				"randomfractalsinc.geo-data-viewer",
-                "Vue.volar"
-			]
-		}
-	}
+    "ghcr.io/devcontainers/features/node:1": {
+      "nodeGypDependencies": true,
+      "version": "lts",
+      "nvmVersion": "latest"
+    },
+    // gh is used to create PRs and to read issues and CI status.
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    // Coding agents. Both read AGENTS.md (Claude Code through CLAUDE.md, which imports it). Mistral Vibe is installed
+    // in the container by postCreateCommand (never on the host).
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+  },
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "Nuxt dev server", "onAutoForward": "notify" }
+  },
+  // Keep Claude Code's and Mistral Vibe's login, settings and memory across container rebuilds. node_modules lives in its own
+  // volume, not in the bind-mounted checkout: native packages (e.g. esbuild, rollup, workerd) install binaries for one
+  // OS, so an install on the host and one in the container would overwrite each other.
+  "mounts": [
+    "source=junviglund-claude-config-${devcontainerId},target=/home/vscode/.claude,type=volume",
+    "source=junviglund-vibe-config-${devcontainerId},target=/home/vscode/.vibe,type=volume",
+    "source=junviglund-node-modules-${devcontainerId},target=${containerWorkspaceFolder}/node_modules,type=volume"
+  ],
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude",
+    "VIBE_HOME": "/home/vscode/.vibe"
+  },
+  // The volumes start out owned by root, hence the chown. npm ci installs the lockfile exactly, as CI does; its
+  // postinstall runs `nuxt prepare`. Vibe is installed the documented manual way (uv tool install, which fetches Python 3.14 itself); the install is best effort and
+  // must not fail the container build.
+  "postCreateCommand": "sudo chown -R vscode:vscode /home/vscode/.claude /home/vscode/.vibe \"${containerWorkspaceFolder}/node_modules\" && npm ci && (sudo apt-get update && sudo apt-get install -y --no-install-recommends pipx && pipx install uv && ~/.local/bin/uv tool install --python 3.14 mistral-vibe || echo 'Mistral Vibe install failed; install it manually')",
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/home/vscode/.local/bin"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "Vue.volar",
+        "DavidAnson.vscode-markdownlint",
+        "usernamehw.errorlens",
+        "randomfractalsinc.geo-data-viewer"
+      ]
+    }
+  }
 }
