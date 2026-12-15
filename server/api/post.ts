@@ -1,5 +1,4 @@
 import { createError, defineEventHandler } from 'nuxt/server'
-import type { Post } from '../../types/sanity'
 
 export default defineEventHandler(async (): Promise<Post[]> => {
   try {

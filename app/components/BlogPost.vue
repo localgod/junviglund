@@ -74,7 +74,6 @@
 <script setup lang="ts">
 import { PortableText } from '@portabletext/vue'
 import type { Serialize } from 'nuxt/app'
-import type { Post, SanityImage } from '../../types/sanity'
 
 defineProps<{
   post?: Serialize<Post>

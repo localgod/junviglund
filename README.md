@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository provided a [frontend](https://junviglund.dk/) designed to integrate seamlessly with Sanity for structured content management. Leveraging the power of Nuxt.js, it focuses on content-driven web development with additional emphasis on geospatial data through the use of GeoJSON stored via `@nuxt/content`. The site employs Leaflet for the interactive display of map information.
+This repository provided a [frontend](https://junviglund.dk/) designed to integrate seamlessly with Sanity for structured content management. Leveraging the power of Nuxt.js, it focuses on content-driven web development with additional emphasis on geospatial data through the use of GeoJSON stored as static JSON files. The site employs Leaflet for the interactive display of map information.
 
 ## Key Features
 
@@ -24,7 +24,7 @@ Map information is displayed interactively using [Leaflet](https://leafletjs.com
 
 ### 5. Development Tools
 
-Development tools include `@nuxt/devtools` for enhanced development experience and various TypeScript dependencies (`@types/node`, `@typescript-eslint/eslint-plugin`, `@typescript-eslint/parser`) for static typing.
+Development tooling includes `@nuxt/eslint` for linting and `vue-tsc` (via `npm run typecheck`) for static type checking.
 
 ### 6. Deployment with Cloudflare Pages
 
