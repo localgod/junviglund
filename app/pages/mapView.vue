@@ -4,33 +4,6 @@
       Kort over Junviglund
     </h1>
 
-    <USkeleton
-      v-if="isLoading"
-      class="h-[80dvh] w-full"
-      aria-label="Indlæser kortdata"
-    />
-
-    <template v-else>
-      <UAlert
-        v-if="hasError"
-        color="warning"
-        variant="subtle"
-        title="Nogle kortdata kunne ikke hentes"
-        description="Kortet kan være ufuldstændigt. Du kan prøve at hente dataene igen."
-        icon="i-lucide-triangle-alert"
-        class="mb-4"
-      >
-        <template #actions>
-          <UButton
-            label="Prøv igen"
-            color="warning"
-            variant="soft"
-            icon="i-lucide-refresh-cw"
-            @click="refreshMapData"
-          />
-        </template>
-      </UAlert>
-
       <div
         class="h-[80dvh] w-full overflow-hidden rounded-lg shadow-lg"
         role="region"
@@ -51,7 +24,6 @@
           />
         </LMap>
       </div>
-    </template>
   </UContainer>
 </template>
 
@@ -64,48 +36,30 @@ import type { Layer, PointExpression, StyleFunction } from 'leaflet'
 import plantingData from '../../content/planting.json'
 import buildingsData from '../../content/buildings.json'
 import planningData from '../../content/planning.json'
+// TODO(#1365): re-enable once content/cadastral.json has been generated with
+// `npm run fetch:cadastral` (needs a Datafordeler API key).
+// import cadastralData from '../../content/cadastral.json'
 
 const zoom = 17
 const center: PointExpression = [55.4097702, 11.8698327]
-
-// Fetch cadastral data from external API
-const [matrikel1Request, matrikel2Request] = await Promise.all([
-  useFetch('/api/dataforsyningen/jordstykker', {
-    query: { ejerlavkode: 211255, matrikelnr: '16d' }
-  }),
-  useFetch('/api/dataforsyningen/jordstykker', {
-    query: { ejerlavkode: 211255, matrikelnr: '17a' }
-  })
-])
-
-const { data: matrikel1, error: error1, status: status1, refresh: refresh1 } = matrikel1Request
-const { data: matrikel2, error: error2, status: status2, refresh: refresh2 } = matrikel2Request
 
 // Use imported GeoJSON data
 const planting = plantingData as MapFeatureCollection
 const buildings = buildingsData as MapFeatureCollection
 const planning = planningData as MapFeatureCollection
-
-// Check for errors
-const hasError = computed(() => Boolean(error1.value || error2.value))
-const isLoading = computed(() => status1.value === 'pending' || status2.value === 'pending')
-const refreshMapData = () => Promise.all([refresh1(), refresh2()])
-
-if (hasError.value) {
-  console.error('Failed to fetch cadastral data:', error1.value || error2.value)
-}
+// Parcel boundaries, regenerated with `npm run fetch:cadastral` (disabled, see #1365)
+// const cadastral = cadastralData as MapFeatureCollection
 
 // Combine all features
-const combined = computed<MapFeatureCollection>(() => ({
+const combined: MapFeatureCollection = {
   type: 'FeatureCollection',
   features: [
-    ...(matrikel1.value?.features || []),
-    ...(matrikel2.value?.features || []),
+    // ...cadastral.features, (disabled, see #1365)
     ...planting.features,
     ...buildings.features,
     ...planning.features
   ]
-}))
+}
 
 useSeoMeta({
   title: 'Kort',
