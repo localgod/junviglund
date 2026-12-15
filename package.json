@@ -24,7 +24,7 @@
     "eslint": "^10.16.0",
     "markdownlint-cli": "^0.50.1",
     "typescript": "^7.0.2",
-    "vue-tsc": "^3.3.14",
+    "vue-tsc": "^3.4.1",
     "wrangler": "^4.173.1"
   },
   "dependencies": {
