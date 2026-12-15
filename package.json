@@ -14,7 +14,8 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "typecheck": "nuxt typecheck",
-    "mdlint": "markdownlint '**/*.md' --ignore node_modules --disable MD033 MD013 MD041"
+    "mdlint": "markdownlint '**/*.md' --ignore node_modules --disable MD033 MD013 MD041",
+    "fetch:cadastral": "node --env-file-if-exists=.env scripts/fetch-cadastral.ts"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261214.1",

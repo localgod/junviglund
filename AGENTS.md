@@ -125,18 +125,20 @@ Or use the PR workflow even for your own changes (recommended).
 │           └── main.css      # Global styles
 ├── server/                   # Server-side code (resolved from rootDir)
 │   ├── api/
-│   │   ├── post.ts           # Fetches blog posts from Sanity
-│   │   └── dataforsyningen/  # Danish cadastral data API proxy
+│   │   └── post.ts           # Fetches blog posts from Sanity
 │   └── utils/
 │       └── sanity.ts         # Shared Sanity client
 ├── content/                  # Static GeoJSON files (resolved from rootDir)
 │   ├── buildings.json        # Building polygons
+│   ├── cadastral.json        # Parcel boundaries (not generated yet, see below)
 │   ├── planning.json         # Planning areas
 │   └── planting.json         # Planting zones
 ├── shared/                   # Code usable by both app and server
 │   └── types/                # Shared TypeScript types (auto-imported in app and server)
 │       ├── sanity.ts         # Sanity CMS types
 │       └── geojson.ts        # GeoJSON types
+├── scripts/
+│   └── fetch-cadastral.ts    # Regenerates content/cadastral.json
 ├── public/                   # Static assets (resolved from rootDir)
 ├── nuxt.config.ts            # Nuxt configuration
 └── tsconfig.json             # TypeScript configuration
@@ -201,11 +203,14 @@ npm run mdlint
 - **Format:** Standard GeoJSON FeatureCollections with custom properties
 - **Note:** We use direct JSON imports (not `@nuxt/content` module) for simplicity and better compatibility with Nuxt 4
 
-### External API
+### Cadastral Parcels (Datafordeler)
 
-- **Dataforsyningen:** Danish cadastral data (property boundaries)
-- **Proxy Route:** `/api/dataforsyningen/jordstykker`
-- **Parameters:** `ejerlavkode` (number), `matrikelnr` (string)
+- **Purpose:** Property boundaries for parcels `211255 / 16d` and `211255 / 17a`
+- **Storage:** Static GeoJSON in `content/cadastral.json`, imported like the other content files. There is no runtime API call: the old DAWA `/jordstykker` endpoint was retired on 1 October 2026, and the parcels rarely change.
+- **Regenerate:** `npm run fetch:cadastral` (script: `scripts/fetch-cadastral.ts`). It queries Datafordeler's Matriklen2 GraphQL endpoint and converts the WKT geometry from EPSG:25832 to GeoJSON in EPSG:4326.
+- **Credential:** Needs `DATAFORDELER_API_KEY` in the environment or `.env`. Only the script uses it; the site does not need it, so it is not set in Cloudflare Pages.
+- **To change parcels:** edit `PARCELS` in the script and rerun it.
+- **Status:** `content/cadastral.json` has not been generated yet (no API key available). The import and layer in `mapView.vue` are commented out, so the map has no parcel boundaries until that's done. Tracked in [#1365](https://github.com/localgod/junviglund/issues/1365).
 
 ## Code Patterns and Conventions
 
