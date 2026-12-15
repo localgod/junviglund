@@ -10,18 +10,19 @@ This is a **Nuxt 4** personal webpage project that combines:
 
 - Blog content from **Sanity CMS**
 - Interactive geospatial mapping with **Leaflet**
-- GeoJSON data stored via **@nuxt/content**
+- GeoJSON data stored as static JSON files in `content/`
 - Deployed to **Cloudflare Pages** via GitHub Actions
 
 ## Tech Stack
 
-- **Framework:** Nuxt 4.1.3 (Vue 3, TypeScript)
+- **Framework:** Nuxt 4 (Vue 3, TypeScript), opted into Nuxt 5 defaults via `future.compatibilityVersion: 5`
 - **CMS:** Sanity (headless CMS for blog posts)
 - **Mapping:** Leaflet via @nuxtjs/leaflet
 - **Content:** Direct JSON imports (GeoJSON files)
-- **Styling:** Bootstrap 5.3 (via CDN)
+- **UI/Styling:** Nuxt UI 4 (Tailwind CSS v4, configured in CSS — there is no `tailwind.config`)
 - **Deployment:** Cloudflare Pages
-- **Node Version:** >= 22
+- **Node Version:** `^22.22.3 || ^24.15.0 || >=26` (required by Nuxt 4.6+)
+- **TypeScript:** pinned to `~6.0` until `vue-tsc` (Volar) and typescript-eslint support TypeScript 7
 
 ## Key Configuration Details
 
@@ -132,9 +133,10 @@ Or use the PR workflow even for your own changes (recommended).
 │   ├── buildings.json        # Building polygons
 │   ├── planning.json         # Planning areas
 │   └── planting.json         # Planting zones
-├── types/                    # Shared TypeScript types (resolved from rootDir)
-│   ├── sanity.ts             # Sanity CMS types
-│   └── geojson.ts            # GeoJSON types
+├── shared/                   # Code usable by both app and server
+│   └── types/                # Shared TypeScript types (auto-imported in app and server)
+│       ├── sanity.ts         # Sanity CMS types
+│       └── geojson.ts        # GeoJSON types
 ├── public/                   # Static assets (resolved from rootDir)
 ├── nuxt.config.ts            # Nuxt configuration
 └── tsconfig.json             # TypeScript configuration
@@ -146,7 +148,8 @@ Or use the PR workflow even for your own changes (recommended).
 - `~/components` resolves to `app/components/`
 - `~/pages` resolves to `app/pages/`
 - `@/assets` resolves to `app/assets/`
-- For files outside `app/` (like `content/`), use relative paths
+- `#shared` resolves to `shared/`; types in `shared/types/` are auto-imported, so no import is needed
+- For other files outside `app/` (like `content/`), use relative paths
 
 ## Common Tasks
 
@@ -176,7 +179,7 @@ npm run preview
 npm run lint
 
 # Auto-fix issues
-npm run lintfix
+npm run lint:fix
 
 # Markdown linting
 npm run mdlint
@@ -188,8 +191,8 @@ npm run mdlint
 
 - **Purpose:** Blog posts with rich text and images
 - **API Route:** `/api/post`
-- **Client:** `@sanity/client` initialized in `server/api/post.ts`
-- **Image Optimization:** `@sanity/image-url` builder
+- **Client:** `@sanity/client` singleton in `server/utils/sanity.ts` (`getSanityClient()`)
+- **Image Optimization:** `@nuxt/image` with the `sanity` provider (`<NuxtImg provider="sanity">`)
 
 ### Local GeoJSON Content
 
@@ -209,19 +212,19 @@ npm run mdlint
 ### TypeScript
 
 - **Strict typing:** Use explicit types, avoid `any`
-- **Shared types:** Located in `/types` directory
+- **Shared types:** Located in `shared/types/` (auto-imported; do not add relative imports for them)
 - **Composition API:** All components use `<script setup lang="ts">`
 
 ### Vue Components
 
-- **Naming:** PascalCase for components, kebab-case for pages
+- **Naming:** PascalCase for components; pages are file-routed and routing is case-sensitive (`/mapView`)
 - **Props:** Use `defineProps<Type>()` with TypeScript
 - **Composables:** Use Nuxt auto-imports (`useFetch`, `useRuntimeConfig`, etc.)
 
 ### API Routes
 
-- **Pattern:** Use `defineEventHandler` for all routes
-- **Error Handling:** Use `createError()` for HTTP errors
+- **Pattern:** Use `defineEventHandler` for all routes, imported explicitly from `nuxt/server` (not `h3`; Nitro helper auto-imports are off under Nuxt 5 defaults)
+- **Error Handling:** Use `createError({ status, statusText })` for HTTP errors
 - **Validation:** Always validate query parameters and inputs
 
 ### Data Fetching
@@ -261,7 +264,7 @@ All GeoJSON files follow this pattern:
 
 2. **This repository uses branch protection rules.** Direct pushes to the `main` branch are not allowed. All changes must go through Pull Requests. When the user asks to commit changes, remind them that they'll need to create a PR or temporarily disable branch protection.
 
-3. **Type Safety:** Always use shared types from `/types` directory. Do not duplicate type definitions.
+3. **Type Safety:** Always use shared types from `shared/types/`. Do not duplicate type definitions.
 
 4. **Error Handling:** All data fetching operations must include error handling and loading states.
 
@@ -305,11 +308,11 @@ This is simpler and more reliable for static JSON files.
 
 ### Issue: TypeScript errors in components
 
-**Solution:** Ensure shared types are imported from `/types` directory.
+**Solution:** Ensure shared types live in `shared/types/` and run `npx nuxt prepare` to regenerate auto-import declarations.
 
 ## Resources
 
-- [Nuxt 3 Documentation](https://nuxt.com/docs)
+- [Nuxt 4 Documentation](https://nuxt.com/docs/4.x)
 - [Sanity Documentation](https://www.sanity.io/docs)
 - [Leaflet Documentation](https://leafletjs.com/)
 - [GeoJSON Specification](https://geojson.org/)
@@ -341,4 +344,4 @@ All checks must pass before merging to `main`.
 
 ## Last Updated
 
-2025-10-15
+2026-12-15

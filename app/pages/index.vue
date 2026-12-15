@@ -51,7 +51,9 @@
 </template>
 
 <script setup lang="ts">
-const { data: posts, error, status, refresh } = await useFetch('/api/post')
+import type { Serialize } from 'nuxt/app'
+
+const { data: posts, error, status, refresh } = await useFetch<Serialize<Post>[]>('/api/post')
 
 const retryPosts = () => refresh()
 

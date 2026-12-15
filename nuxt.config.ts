@@ -1,9 +1,11 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  devtools: { enabled: true },
   telemetry: false,
   modules: ['@nuxt/ui', '@nuxt/eslint', '@nuxtjs/leaflet', '@nuxt/image'],
-  compatibilityDate: '2026-10-09',
+  compatibilityDate: '2026-12-15',
+  future: {
+    compatibilityVersion: 5
+  },
 
   app: {
     head: {

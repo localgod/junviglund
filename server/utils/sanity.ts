@@ -19,7 +19,7 @@ export function getSanityClient(): SanityClient {
       projectId: runtimeConfig.sanityProjectId,
       dataset: runtimeConfig.sanityDataset,
       useCdn: true,
-      apiVersion: '2024-10-02' // Use fixed date from nuxt.config compatibilityDate
+      apiVersion: '2024-10-02' // Pinned Sanity API version; bump deliberately and re-test queries
     })
   }
   

@@ -58,7 +58,6 @@
 <script setup lang="ts">
 import { LMap, LTileLayer, LGeoJson } from '@vue-leaflet/vue-leaflet'
 import type { Layer, PointExpression, StyleFunction } from 'leaflet'
-import type { MapFeatureCollection, MapFeature } from '../../types/geojson'
 
 // Import GeoJSON files directly from root content directory
 // Using relative paths: app/pages/mapView.vue -> ../../content/

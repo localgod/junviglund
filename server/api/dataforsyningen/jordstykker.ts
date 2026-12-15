@@ -1,5 +1,4 @@
 import { createError, defineEventHandler, getValidatedQuery } from 'nuxt/server'
-import type { MapFeatureCollection } from '../../../types/geojson'
 
 const matrikelnrPattern = /^[\p{L}\p{N} .-]+$/u
 
