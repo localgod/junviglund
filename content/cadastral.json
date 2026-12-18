@@ -1,0 +1,101 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Matr.nr. 16d",
+        "ejerlavskode": 211255,
+        "matrikelnummer": "16d",
+        "registreretAreal": 25140,
+        "kilde": "Datafordeler, Matriklen2",
+        "hentet": "2026-12-18"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.871042,
+              55.4110521
+            ],
+            [
+              11.8703602,
+              55.4111867
+            ],
+            [
+              11.870496,
+              55.4113685
+            ],
+            [
+              11.8700484,
+              55.411441
+            ],
+            [
+              11.8685751,
+              55.4095781
+            ],
+            [
+              11.8678871,
+              55.4086867
+            ],
+            [
+              11.8691023,
+              55.4084958
+            ],
+            [
+              11.8697697,
+              55.4093912
+            ],
+            [
+              11.8701861,
+              55.4099502
+            ],
+            [
+              11.871042,
+              55.4110521
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Matr.nr. 17a",
+        "ejerlavskode": 211255,
+        "matrikelnummer": "17a",
+        "registreretAreal": 18124,
+        "kilde": "Datafordeler, Matriklen2",
+        "hentet": "2026-12-18"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.8685751,
+              55.4095781
+            ],
+            [
+              11.8700484,
+              55.411441
+            ],
+            [
+              11.8687887,
+              55.4116679
+            ],
+            [
+              11.8673583,
+              55.4098087
+            ],
+            [
+              11.8685751,
+              55.4095781
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

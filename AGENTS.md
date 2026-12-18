@@ -130,7 +130,7 @@ Or use the PR workflow even for your own changes (recommended).
 │       └── sanity.ts         # Shared Sanity client
 ├── content/                  # Static GeoJSON files (resolved from rootDir)
 │   ├── buildings.json        # Building polygons
-│   ├── cadastral.json        # Parcel boundaries (not generated yet, see below)
+│   ├── cadastral.json        # Parcel boundaries (generated, see below)
 │   ├── planning.json         # Planning areas
 │   └── planting.json         # Planting zones
 ├── shared/                   # Code usable by both app and server
@@ -210,7 +210,6 @@ npm run mdlint
 - **Regenerate:** `npm run fetch:cadastral` (script: `scripts/fetch-cadastral.ts`). It queries Datafordeler's Matriklen2 GraphQL endpoint and converts the WKT geometry from EPSG:25832 to GeoJSON in EPSG:4326.
 - **Credential:** Needs `DATAFORDELER_API_KEY` in the environment or `.env`. Only the script uses it; the site does not need it, so it is not set in Cloudflare Pages.
 - **To change parcels:** edit `PARCELS` in the script and rerun it.
-- **Status:** `content/cadastral.json` has not been generated yet (no API key available). The import and layer in `mapView.vue` are commented out, so the map has no parcel boundaries until that's done. Tracked in [#1365](https://github.com/localgod/junviglund/issues/1365).
 
 ## Code Patterns and Conventions
 
@@ -351,4 +350,4 @@ All checks must pass before merging to `main`.
 
 ## Last Updated
 
-2026-12-15
+2026-12-18
