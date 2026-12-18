@@ -36,9 +36,7 @@ import type { Layer, PointExpression, StyleFunction } from 'leaflet'
 import plantingData from '../../content/planting.json'
 import buildingsData from '../../content/buildings.json'
 import planningData from '../../content/planning.json'
-// TODO(#1365): re-enable once content/cadastral.json has been generated with
-// `npm run fetch:cadastral` (needs a Datafordeler API key).
-// import cadastralData from '../../content/cadastral.json'
+import cadastralData from '../../content/cadastral.json'
 
 const zoom = 17
 const center: PointExpression = [55.4097702, 11.8698327]
@@ -47,14 +45,14 @@ const center: PointExpression = [55.4097702, 11.8698327]
 const planting = plantingData as MapFeatureCollection
 const buildings = buildingsData as MapFeatureCollection
 const planning = planningData as MapFeatureCollection
-// Parcel boundaries, regenerated with `npm run fetch:cadastral` (disabled, see #1365)
-// const cadastral = cadastralData as MapFeatureCollection
+// Parcel boundaries, regenerated with `npm run fetch:cadastral`
+const cadastral = cadastralData as MapFeatureCollection
 
 // Combine all features
 const combined: MapFeatureCollection = {
   type: 'FeatureCollection',
   features: [
-    // ...cadastral.features, (disabled, see #1365)
+    ...cadastral.features,
     ...planting.features,
     ...buildings.features,
     ...planning.features
