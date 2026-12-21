@@ -18,7 +18,7 @@
     "fetch:cadastral": "node --env-file-if-exists=.env scripts/fetch-cadastral.ts"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261214.1",
+    "@cloudflare/workers-types": "^5.20261216.1",
     "@nuxt/eslint": "^1.17.0",
     "@types/geojson": "^7946.0.16",
     "@types/leaflet": "^1.9.23",
